@@ -74,8 +74,22 @@ function rebind-ctrl-arrows() {
 # Bind the up and down arrow keys to search through history with typed context
 bindkey "^[[A" history-substring-search-up
 bindkey "^[[B" history-substring-search-down
-# Newline bind Ctrl+j
-bindkey '^J' self-insert
+
+# ---- Keymap fix: no vi mode -------------------------------------------
+bindkey -e
+to-buffer-start() { CURSOR=0; }
+to-buffer-end()   { CURSOR=${#BUFFER}; }
+zle -N to-buffer-start
+zle -N to-buffer-end
+bindkey -M emacs "\e[1;5H" to-buffer-start		# Ctrl+Home -> start of buffer
+bindkey -M emacs "\e[1;5F" to-buffer-end		# Ctrl+End  -> end of buffer
+bindkey -M emacs "\e[4;5~" to-buffer-end		# Ctrl+End  (alternate encoding)
+bindkey -M emacs "\e[1;5A" up-line-or-history	# Ctrl+Up
+bindkey -M emacs "\e[1;5B" down-line-or-history # Ctrl+Down
+bindkey -M emacs "\e[1;2D" backward-char		# Shift+Left
+bindkey -M emacs "\e[1;2C" forward-char			# Shift+Right
+bindkey -M emacs '^J' self-insert				# Newline bind Ctrl+j
+# -----------------------------------------------------------------------
 
 
 #NOTE: ------------------------------------------------------------------------------
