@@ -71,9 +71,6 @@ function rebind-ctrl-arrows() {
 	bindkey "\e[3;5~" custom-forward-kill-word
 	bindkey "\e[3~" delete-char
 }
-# Bind the up and down arrow keys to search through history with typed context
-bindkey "^[[A" history-substring-search-up
-bindkey "^[[B" history-substring-search-down
 
 # ---- Keymap fix: no vi mode -------------------------------------------
 bindkey -e
@@ -297,6 +294,10 @@ eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh.toml)"
 eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
 source $(brew --prefix)/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+
+# Bind the up and down arrow keys to search through history with typed context
+bindkey "^[[A" history-substring-search-up
+bindkey "^[[B" history-substring-search-down
 
 
 #NOTE: ------------------------------------------------------------------------------
